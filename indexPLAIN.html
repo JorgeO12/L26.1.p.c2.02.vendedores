@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendedores - Gestion de Ventas</title>
+</head>
+
+<body>
+
+  <section id="compania">
+    <h2>Gestion de Vendedores</h2>
+    <button id="compania_vendedorNovato">Agregar Vendedor Novato</button>
+    <button id="compania_vendedorExperto">Agregar Vendedor Experto</button>
+    <hr>
+    <div>
+      Promedio de Monto Pagado a Expertos: <span id="compania_promedioExpertos">0</span>
+    </div>
+  </section>
+
+  <section id="expertos" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 350px;">
+    <h5>Procesar Vendedor Experto</h5>
+    <div>
+      <label>Nro de Ventas:
+        <input type="number" id="expertos_ventas" placeholder="Ej: 123">
+      </label>
+    </div>
+    <div>
+      <label>Nro de Clientes Visitados:
+        <input type="number" id="expertos_clientes" placeholder="Ej: 5000">
+      </label>
+    </div>
+    <div>
+      <label>Pago Anual:
+        <input type="number" id="expertos_montoAnual" placeholder="Ej: 80">
+      </label>
+    </div>
+    <hr>
+    <div>Pago por Mes: <span id= "expertos_montoMensual">$0</span></div>
+    <div>Bono: <span id="expertos_bono">$0</span></div>
+    <div>Monto a Pagar por Mes: <span id="expertos_pagarMensual">$0</span></div>
+    <br>
+    <button id="expertos_cancelar">Cancelar</button>
+    <button id="expertos_aceptar">Aceptar</button>
+  </section>
+
+  <section id="novatos" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 350px;">
+    <h5>Procesar Vendedor Novato</h5>
+    <div>
+      <label>Nro de Ventas:
+        <input type="number" id="novatos_ventas" placeholder="Ej: 456">
+      </label>
+    </div>
+    <div>
+      <label>Nro de Clientes Visitados:
+        <input type="number" id="novatos_clientes" placeholder="Ej: 10000">
+      </label>
+    </div>
+    <div>
+      <label>Sueldo Minimo:
+        <input type="number" id="novatos_sueldoMinimo" placeholder="Ej: 75">
+      </label>
+    </div>
+    
+    <hr>
+    <div>Bono: <span id="novatos_bono">$0</span></div>
+    <div>Pago por Mes: <span id="novatos_pagarMensual">$0</span></div>
+    <br>
+    <button id="novatos_cancelar">Cancelar</button>
+    <button id="novatos_aceptar">Aceptar</button>
+  </section>
+
+    <script type="module">
+    import Cl_cCompania from "./dist/controllers/Cl_cCompania.js";
+    import Cl_cNovatos from "./dist/controllers/Cl_cNovatos.js";
+    import Cl_cExpertos from "./dist/controllers/Cl_cExpertos.js";
+
+    import Cl_vCompania from "./dist/views/Cl_vCompania.js";
+    import Cl_vNovatos from "./dist/views/Cl_vNovatos.js";
+    import Cl_vExpertos from "./dist/views/Cl_vExpertos.js";
+
+    const vistaCompania = new Cl_vCompania();
+    const vistaNovatos = new Cl_vNovatos();
+    const vistaExpertos = new Cl_vExpertos();
+
+    const controladorNovatos = new Cl_cNovatos(vistaNovatos);
+    const controladorExpertos = new Cl_cExpertos(vistaExpertos);
+    
+    new Cl_cCompania(vistaCompania, controladorExpertos, controladorNovatos);
+  </script>
+</body>
+
+</html>

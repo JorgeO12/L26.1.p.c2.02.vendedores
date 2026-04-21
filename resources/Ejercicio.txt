@@ -1,0 +1,9 @@
+Una compañía especializada contrata a sus vendedores de manera que la consideración de la cantidad de 
+ventas concretadas es determinante para los honorarios respectivos. Para el cálculo del rendimiento 
+en ventas concretadas, divide la cantidad de ventas efectivos entre los clientes visitados, y 
+lo multiplica por 10, lo que da el rendimiento del vendedor. Para los vendedores novatos 
+se les cancela sueldo mínimo más una bonificación de $10 que se multiplica por el rendimiento; 
+los vendedores expertos se contratan por un monto anual y el doble del rendimiento se 
+multiplica por $100 mensual para su pago. Realice un programa que procese estos datos y 
+muestre lo siguiente: Por cada vendedor el monto a pagar mensual, y por la compañía el monto promedio 
+que paga mensual a los expertos.
